@@ -1,0 +1,225 @@
+---
+---
+{%- assign a = site.author -%}
+{%- assign d = site.data.profile -%}
+{%- assign pubs = site.data.publications -%}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ site.title }} · Trustworthy Multimodal LLMs & Agents</title>
+  <meta name="description" content="{{ page.excerpt | default: site.description | strip_html | escape }}">
+  <meta property="og:title" content="{{ site.title }}">
+  <meta property="og:description" content="{{ page.excerpt | default: site.description | strip_html | escape }}">
+  <meta property="og:image" content="{{ site.url }}/images/avatar_sm.jpg">
+  <meta name="theme-color" content="#f4f6fb">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235b4bdb'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='28' text-anchor='middle' fill='white'%3EQY%3C/text%3E%3C/svg%3E">
+  <script>
+    (function () {
+      var t = localStorage.getItem('theme');
+      if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+      document.documentElement.classList.add('js');
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="{{ '/assets/css/academicons.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+</head>
+<body>
+<div class="progress" aria-hidden="true"><span></span></div>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="mark" href="#top"><span class="mark-badge">QY</span><span>Qianqi Yan</span></a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#research">Research</a>
+      <a href="#news">News</a>
+      <a href="#publications">Publications</a>
+      <a href="#experience">Experience</a>
+      <a href="#more">Service</a>
+    </nav>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode">
+      <i class="fa-solid fa-moon i-moon"></i><i class="fa-solid fa-sun i-sun"></i>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="top">
+    <div class="blob b1" aria-hidden="true"></div>
+    <div class="blob b2" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <a class="job-pill" href="mailto:{{ a.email }}">
+          <span class="pulse"></span>
+          On the job market: full-time research / applied scientist roles, starting fall 2027
+          <i class="fa-solid fa-arrow-right"></i>
+        </a>
+        <h1>Qianqi <span class="aka">“Jackie”</span> Yan</h1>
+        <p class="lede">Ph.D. candidate @ UC Santa Barbara · building <span class="grad-text">trustworthy multimodal LLMs &amp; agents</span></p>
+        <div class="bio">{{ content }}</div>
+        <div class="links">
+          <a class="link-btn primary" href="mailto:{{ a.email }}"><i class="fa-regular fa-envelope"></i> {{ a.email }}</a>
+          <a class="link-btn" href="{{ a.googlescholar }}"><i class="ai ai-google-scholar"></i> Scholar</a>
+          <a class="link-btn" href="https://github.com/{{ a.github }}"><i class="fa-brands fa-github"></i> GitHub</a>
+          <a class="link-btn" href="https://huggingface.co/rippleripple"><span class="emoji">🤗</span> Hugging Face</a>
+          <a class="link-btn" href="https://www.linkedin.com/in/{{ a.linkedin }}"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
+        </div>
+      </div>
+      <figure class="portrait">
+        <div class="ring" aria-hidden="true"></div>
+        <img src="{{ '/images/avatar_sm.jpg' | relative_url }}" alt="Portrait of Qianqi Yan" width="640" height="691">
+        <figcaption><span class="pin"></span>{{ a.location }}</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ RESEARCH ============ -->
+  <section class="section reveal" id="research">
+    <h2>Research</h2>
+    <div class="themes">
+      {%- for t in d.themes %}
+      <button class="theme" type="button" data-jump="{{ t.topic }}">
+        <span class="theme-num">0{{ forloop.index }}</span>
+        <h3>{{ t.title }}</h3>
+        <p>{{ t.text }}</p>
+        <span class="theme-papers">{{ t.papers }} <i class="fa-solid fa-arrow-right"></i></span>
+      </button>
+      {%- endfor %}
+    </div>
+  </section>
+
+  <!-- ============ NEWS ============ -->
+  <section class="section reveal" id="news">
+    <h2>News</h2>
+    <div class="news-window" tabindex="0" aria-label="News, scrollable">
+      <ul class="news">
+        {%- for n in d.news %}
+        <li{% if forloop.first %} class="fresh"{% endif %}>
+          <time>{{ n.date }}</time>
+          <span>{{ n.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}</span>
+        </li>
+        {%- endfor %}
+      </ul>
+    </div>
+    <p class="news-hint">Scroll for earlier updates</p>
+  </section>
+
+  <!-- ============ PUBLICATIONS ============ -->
+  <section class="section reveal" id="publications">
+    <h2>Publications</h2>
+    {%- assign n_agents = pubs | where_exp: "p", "p.topics contains 'agents'" | size -%}
+    {%- assign n_attr = pubs | where_exp: "p", "p.topics contains 'attribution'" | size -%}
+    {%- assign n_gen = pubs | where_exp: "p", "p.topics contains 'generative'" | size -%}
+    {%- assign n_reason = pubs | where_exp: "p", "p.topics contains 'reasoning'" | size -%}
+    {%- assign n_first = pubs | where: "first", true | size %}
+    <div class="pub-tools">
+      <div class="filters" role="group" aria-label="Filter publications">
+        <button type="button" data-filter="all" aria-pressed="true">All <span>{{ pubs | size }}</span></button>
+        <button type="button" data-filter="first" aria-pressed="false">First author <span>{{ n_first }}</span></button>
+        <button type="button" data-filter="reasoning" aria-pressed="false">Hallucination &amp; reasoning <span>{{ n_reason }}</span></button>
+        <button type="button" data-filter="attribution" aria-pressed="false">Attribution <span>{{ n_attr }}</span></button>
+        <button type="button" data-filter="agents" aria-pressed="false">Agents <span>{{ n_agents }}</span></button>
+        <button type="button" data-filter="generative" aria-pressed="false">Generative media <span>{{ n_gen }}</span></button>
+      </div>
+      <p class="pub-note"><b class="me">Bold</b> = me · * equal contribution</p>
+    </div>
+
+    {%- assign groups = "review|Under Review & Preprints,pub|Peer-Reviewed" | split: "," %}
+    {%- for g in groups %}
+    {%- assign gk = g | split: "|" %}
+    <div class="pub-group" data-group="{{ gk[0] }}">
+      <h3 class="group-title">{{ gk[1] }}</h3>
+      {%- for p in pubs %}{% if p.group == gk[0] %}
+      <article class="pub" data-topics="{{ p.topics | join: ' ' }}{% if p.first %} first{% endif %}">
+        <div class="pub-thumb">
+          {%- if p.image %}
+          <img src="{{ '/images/teasers/' | append: p.image | relative_url }}" alt="{{ p.short }} overview figure" loading="lazy">
+          {%- else %}
+          <div class="thumb-fallback"><span>{{ p.short }}</span></div>
+          {%- endif %}
+          <span class="venue{% if p.group == 'review' %} venue-review{% endif %}">{{ p.venue }}</span>
+        </div>
+        <div class="pub-body">
+          <div class="pub-tags">
+            {%- if p.new %}<span class="tag tag-new">New release</span>{% endif %}
+            {%- if p.honor %}<span class="tag tag-honor"><i class="fa-solid fa-award"></i> {{ p.honor }}</span>{% endif %}
+          </div>
+          <h4>{% if p.links.project %}<a href="{{ p.links.project }}">{{ p.title }}</a>{% elsif p.links.paper %}<a href="{{ p.links.paper }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</h4>
+          <p class="authors">{{ p.authors | replace: 'Qianqi Yan', '<b class="me">Qianqi Yan</b>' }}</p>
+          {%- if p.tldr %}<p class="tldr">{{ p.tldr }}</p>{% endif %}
+          <div class="pub-links">
+            {%- if p.links.paper %}<a href="{{ p.links.paper }}"><i class="fa-regular fa-file-lines"></i> Paper</a>{% endif %}
+            {%- if p.links.project %}<a href="{{ p.links.project }}"><i class="fa-solid fa-globe"></i> Project</a>{% endif %}
+            {%- if p.links.code %}<a href="{{ p.links.code }}"><i class="fa-brands fa-github"></i> Code</a>{% endif %}
+            {%- if p.links.dataset %}<a href="{{ p.links.dataset }}"><span class="emoji">🤗</span> Dataset</a>{% endif %}
+          </div>
+        </div>
+      </article>
+      {%- endif %}{% endfor %}
+    </div>
+    {%- endfor %}
+    <p class="pub-empty" hidden>No papers in this category.</p>
+  </section>
+
+  <!-- ============ EXPERIENCE ============ -->
+  <section class="section reveal" id="experience">
+    <h2>Experience</h2>
+    <ol class="timeline">
+      {%- for e in d.experience %}
+      <li class="exp">
+        <div class="exp-logo"><img src="{{ '/images/logos/' | append: e.logo | relative_url }}" alt="{{ e.org }} logo"></div>
+        <div class="exp-body">
+          <div class="exp-head"><strong>{{ e.org }}</strong> <span class="exp-role">{{ e.role }}</span></div>
+          <div class="exp-meta">{{ e.place }} · {{ e.dates }}</div>
+          <p>{{ e.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
+        </div>
+      </li>
+      {%- endfor %}
+    </ol>
+  </section>
+
+  <!-- ============ EDUCATION / SERVICE / TEACHING ============ -->
+  <section class="section reveal" id="more">
+    <div class="grid-2">
+      <div>
+        <h2>Education</h2>
+        <ul class="plain">
+          {%- for e in d.education %}
+          <li><strong>{{ e.degree | markdownify | remove: '<p>' | remove: '</p>' | strip }}</strong><br><span class="muted">{{ e.school }} · {{ e.dates }}</span></li>
+          {%- endfor %}
+        </ul>
+      </div>
+      <div>
+        <h2>Service</h2>
+        <ul class="plain">
+          {%- for s in d.service %}
+          <li><span class="label">{{ s.label }}</span> {{ s.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}</li>
+          {%- endfor %}
+        </ul>
+        <h2 class="mt">Teaching</h2>
+        <ul class="plain">
+          {%- for t in d.teaching %}
+          <li>{{ t.course }} <span class="muted">· {{ t.school }}</span></li>
+          {%- endfor %}
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>© {{ site.time | date: '%Y' }} Qianqi Yan · Last updated {{ site.time | date: '%b %Y' }}</p>
+  <a href="#top" class="to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></a>
+</footer>
+
+<script src="{{ '/assets/js/home.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+</body>
+</html>

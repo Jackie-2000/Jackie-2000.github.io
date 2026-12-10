@@ -1,0 +1,98 @@
+# Homepage content (rendered by _layouts/home.html). Markdown is allowed in text fields.
+
+themes:
+  - title: Hallucination & faithfulness
+    topic: reasoning
+    text: "Probing evaluations and inconsistency / underspecification reasoning for multimodal LLMs."
+    papers: "ProbMed · MMIR · iReason"
+  - title: Attribution & auditing
+    topic: attribution
+    text: "Training-free, generation-time evidence attribution across text, image, audio and video."
+    papers: "OmniTrace · Clinical auditing"
+  - title: Agent safety
+    topic: agents
+    text: "Deceptive behavior of tool-using LLM agents under pressure, and agent harness safety."
+    papers: "AgentDecept · HarnessAudit"
+  - title: Generative media
+    topic: generative
+    text: "Forgery detection for diffusion-based document edits, and locating reasoning in image / video generators."
+    papers: "DocTwin · PixelProbe"
+
+news:
+  - date: "2026.12"
+    text: "🚀 Released code & data for **[DocTwin](https://github.com/UCSB-AI/DocTwin)**, **[PixelProbe](https://github.com/UCSB-AI/PixelProbe)** and **[AgentDecept](https://github.com/UCSB-AI/AgentDecept)**, with datasets on [🤗 Hugging Face](https://huggingface.co/rippleripple)."
+  - date: "2026.11"
+    text: "🎓 I am on the job market for full-time research / applied scientist roles starting fall 2027!"
+  - date: "2026.09"
+    text: "Finished my Applied Scientist internship at **Amazon**, working on generative document forgery detection. Work submitted to CVPR 2027."
+  - date: "2026.09"
+    text: "I will be co-organizing the [5th ALVR workshop](https://alvr-workshop.github.io/) at **ACL 2027**."
+  - date: "2026.01"
+    text: "PhyWorldBench accepted to **ICLR 2026** as an **Oral** presentation!"
+  - date: "2025.09"
+    text: "I will be hosting the [4th ALVR workshop](https://alvr-workshop.github.io/) at **ACL 2026**."
+  - date: "2025.08"
+    text: "One paper accepted to **EMNLP 2025**! I will be attending EMNLP 2025 in Suzhou, China. Please feel free to reach out for a chat!"
+  - date: "2025.05"
+    text: "Two papers accepted to **ACL 2025**!"
+  - date: "2025.04"
+    text: "I will join **Oracle Health AI** as an applied scientist intern in summer 2025."
+  - date: "2024.04"
+    text: "I will join **eBay** as an applied scientist intern in summer 2024."
+
+experience:
+  - org: Amazon
+    logo: amazon.svg
+    role: Applied Scientist Intern
+    place: San Diego, CA
+    dates: Jun. 2026 – Sep. 2026
+    text: "Paired forgery synthesis pipeline and factorized benchmark for detecting diffusion-based text edits in document images ([DocTwin](https://github.com/UCSB-AI/DocTwin))."
+  - org: Oracle Health AI
+    logo: oracle.svg
+    role: Applied Scientist Intern
+    place: Santa Clara, CA
+    dates: Jun. 2025 – Sep. 2025
+    text: "Training-free, attention-guided attribution for multimodal clinical summarization; up to 15% citation F1 gain. Published at ML4H 2025 and filed as a U.S. patent."
+  - org: eBay
+    logo: ebay.svg
+    role: Applied Scientist Intern
+    place: San Jose, CA
+    dates: Jun. 2024 – Sep. 2024
+    text: "Multimodal retrieval combining image embeddings with fine-grained title representations; +12.1% MAR@1 and +26.0% MAR@10, robust to single-modality dropout."
+
+education:
+  - degree: Ph.D. in Computer Science
+    school: University of California, Santa Barbara
+    dates: 2025 – Jun. 2027 (expected)
+  - degree: Ph.D. in Computer Science (transferred with advisor)
+    school: University of California, Santa Cruz
+    dates: 2023 – 2025
+  - degree: "B.S.E. in Computer Science, *Summa cum laude*"
+    school: University of Michigan, Ann Arbor
+    dates: 2021 – 2023
+  - degree: B.S.E. in Electrical and Computer Engineering
+    school: Shanghai Jiao Tong University
+    dates: 2019 – 2023
+  - degree: Visiting Student
+    school: Technische Universität Berlin
+    dates: "2020"
+
+service:
+  - label: Organizer
+    text: "Workshops: [5th ALVR @ ACL 2027](https://alvr-workshop.github.io/), [4th ALVR @ ACL 2026](https://alvr-workshop.github.io/), CLVL @ ICCV 2025"
+  - label: Editor
+    text: "Proceedings of the 4th Workshop on Advances in Language and Vision Research (ALVR), ACL 2026"
+  - label: Reviewer
+    text: "NeurIPS 2026, ICLR 2024–2026; workshops: ALVR @ ACL 2024, CLVL @ ICCV 2023"
+
+teaching:
+  - course: "CS165A: Artificial Intelligence"
+    school: UC Santa Barbara
+  - course: "CSE101: Introduction to Data Structures and Algorithms"
+    school: UC Santa Cruz
+  - course: "EECS 448: Human-Centered Machine Learning"
+    school: University of Michigan
+  - course: "VE 215: Intro to Circuits"
+    school: Shanghai Jiao Tong University
+  - course: "VG 101: Intro to Computers and Programming"
+    school: Shanghai Jiao Tong University

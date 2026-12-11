@@ -20,6 +20,8 @@ themes:
 
 news:
   - date: "2026.12"
+    text: "📄 **[DocTwin](https://arxiv.org/abs/2612.17277)** and **[PixelProbe](https://arxiv.org/abs/2612.17285)** are now on arXiv!"
+  - date: "2026.12"
     text: "🚀 Released code & data for **[DocTwin](https://github.com/UCSB-AI/DocTwin)**, **[PixelProbe](https://github.com/UCSB-AI/PixelProbe)** and **[AgentDecept](https://github.com/UCSB-AI/AgentDecept)**, with datasets on [🤗 Hugging Face](https://huggingface.co/rippleripple)."
   - date: "2026.11"
     text: "🎓 I am on the job market for full-time research / applied scientist roles starting fall 2027!"

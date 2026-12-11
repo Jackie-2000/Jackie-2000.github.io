@@ -30,6 +30,7 @@
   image: pixelprobe.jpg
   tldr: "PixelProbe poses 1,800 problems in paired views (solve, draw, think) to tell whether image and video generators reason in pixels or in words, and whether failures come from missing the answer or from drawing it."
   links:
+    paper: https://arxiv.org/abs/2612.17285
     project: https://jackie-2000.github.io/pixelprobe.github.io/
     code: https://github.com/UCSB-AI/PixelProbe
     dataset: https://huggingface.co/datasets/rippleripple/PixelProbe
@@ -45,6 +46,7 @@
   image: doctwin.jpg
   tldr: "43k document images in which every generative forgery is the twin of a real page. One protocol scores vision detectors and MLLMs alike, and a compact detector trained on DocTwin beats the best zero-shot model."
   links:
+    paper: https://arxiv.org/abs/2612.17277
     project: https://jackie-2000.github.io/doctwin.github.io/
     code: https://github.com/UCSB-AI/DocTwin
     dataset: https://huggingface.co/datasets/rippleripple/DocTwin
